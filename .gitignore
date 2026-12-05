@@ -50,3 +50,5 @@ devtools_options.yaml
 .fvm/
 
 .artifacts/
+
+.widget_preview/
