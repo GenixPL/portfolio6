@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:portfolio6/pages/home/home_app_store_animation.dart';
+import 'package:portfolio6/theme/_theme.dart';
+import 'package:portfolio6/widgets/_widgets.dart';
 
 class HomeAppStoreWidget extends StatefulWidget {
   const HomeAppStoreWidget({super.key});
@@ -48,8 +51,41 @@ class _HomeAppStoreWidgetState extends State<HomeAppStoreWidget> with SingleTick
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: .center,
       children: [
-        HomeAppStoreAnimation(progress: _controller),
+        HomeAppStoreAnimation(
+          progress: _controller,
+        ),
+        Column(
+          crossAxisAlignment: .center,
+          children: [
+            Text(
+              'Android\n'
+                      '      and\n'
+                      '            Web\n'
+                      '                  apps'
+                  .toUpperCase(),
+              style: context.theme.textTheme.headlineSmall!.copyWith(
+                height: 1,
+                fontSize: 16,
+              ),
+              textHeightBehavior: const TextHeightBehavior(
+                applyHeightToFirstAscent: false,
+                applyHeightToLastDescent: false,
+              ),
+            ),
+            Row(
+              mainAxisAlignment: .end,
+              children: [
+                ReadMore(
+                  text: 'app store',
+                  onTap: () => context.goNamed('app-store'),
+                  external: false,
+                ),
+              ],
+            ),
+          ],
+        ),
       ],
     );
   }
