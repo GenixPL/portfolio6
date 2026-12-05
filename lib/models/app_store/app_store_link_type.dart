@@ -1,0 +1,4 @@
+enum AppStoreLinkType {
+  web,
+  android,
+}

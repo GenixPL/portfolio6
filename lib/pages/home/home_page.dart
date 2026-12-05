@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:portfolio6/app.dart';
 import 'package:portfolio6/models/_models.dart';
+import 'package:portfolio6/pages/home/home_app_store_widget.dart';
 import 'package:portfolio6/pages/home/home_page_card.dart';
 import 'package:portfolio6/theme/_theme.dart';
 import 'package:portfolio6/utils/_utils.dart';
@@ -31,6 +32,8 @@ class _HomePageState extends State<HomePage> {
       slivers: [
         _buildAbout().sliver,
 
+        const HomeAppStoreWidget().sliver,
+
         const GithubContributionWidget().sliver,
 
         _Section(
@@ -44,9 +47,9 @@ class _HomePageState extends State<HomePage> {
                 image: project.assetImagePath == null
                     ? const NoImage()
                     : Image.asset(
-                  project.assetImagePath!,
-                  fit: BoxFit.cover,
-                ),
+                        project.assetImagePath!,
+                        fit: BoxFit.cover,
+                      ),
                 tags: project.tags,
                 dateText: project.dateText,
                 external: false,

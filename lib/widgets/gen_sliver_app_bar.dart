@@ -6,7 +6,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:portfolio6/theme/_theme.dart';
-import 'package:portfolio6/utils/_utils.dart';
 import 'package:portfolio6/widgets/_widgets.dart';
 
 class GenSliverAppBar extends StatelessWidget {
@@ -16,8 +15,6 @@ class GenSliverAppBar extends StatelessWidget {
     required this.menuOpen,
     required this.onMenuTap,
   });
-
-  static const double _shortAppBarWidth = 800;
 
   final GlobalKey containerKey;
   final bool menuOpen;
@@ -81,18 +78,10 @@ class GenSliverAppBar extends StatelessWidget {
 
                 const Spacer(),
 
-                if (MediaQuery.sizeOf(context).width >= _shortAppBarWidth)
-                  ...MenuButton.buildButtons(
-                    onTap: () {},
-                  ).withGaps(
-                    spacing,
-                    sliver: false,
-                  )
-                else
-                  MenuIcon(
-                    menuOpen: menuOpen,
-                    onTap: onMenuTap,
-                  ),
+                MenuIcon(
+                  menuOpen: menuOpen,
+                  onTap: onMenuTap,
+                ),
               ],
             ),
           ),
