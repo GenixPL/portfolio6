@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:math';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:portfolio6/theme/_theme.dart';
 import 'package:portfolio6/widgets/_widgets.dart';
@@ -17,12 +15,82 @@ class Dino extends StatefulWidget {
   State<Dino> createState() => _DinoState();
 }
 
+const String _eyePath = 'assets/images/dino_eye.png';
+const String _noEyePath = 'assets/images/dino_no_eye.png';
+
 class _DinoState extends State<Dino> {
   static bool _imagesCached = false;
-  static const String _eyePath = 'assets/images/dino_eye.png';
-  static const String _noEyePath = 'assets/images/dino_no_eye.png';
   static const double _defaultWidth = 176;
+  static const double _defaultPadding = 52;
 
+  late final Future<void> _precacheFuture = _precache();
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: GenGestureDetector.base(
+        onTap: () {
+          if (_imagesCached) {
+            widget.onTap();
+          }
+        },
+        child: FutureBuilder(
+          future: _precacheFuture,
+          builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
+            // FittedBox instead of LayoutBuilder: setState below a LayoutBuilder relayouts the page.
+            return FittedBox(
+              child: CustomPaint(
+                painter: _Painter(
+                  color: context.theme.primary,
+                  showText: _imagesCached,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(_defaultPadding),
+                  child: SizedBox(
+                    width: _defaultWidth,
+                    child: AspectRatio(
+                      aspectRatio: 44 / 47,
+                      child: _imagesCached
+                          ? const _BlinkingEye()
+                          : const Center(
+                              child: GenProgressIndicator(),
+                            ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<void> _precache() async {
+    if (_imagesCached) {
+      return;
+    }
+
+    await Future.wait([
+      precacheImage(const AssetImage(_eyePath), context),
+      precacheImage(const AssetImage(_noEyePath), context),
+      Future.delayed(const Duration(milliseconds: 500)),
+    ]);
+
+    _imagesCached = true;
+  }
+}
+
+/// Owns the blink state so that blinking rebuilds only the image, not the
+/// surrounding [LayoutBuilder] (which would force a relayout up the sliver tree).
+class _BlinkingEye extends StatefulWidget {
+  const _BlinkingEye();
+
+  @override
+  State<_BlinkingEye> createState() => _BlinkingEyeState();
+}
+
+class _BlinkingEyeState extends State<_BlinkingEye> {
   static const Duration _long = Duration(milliseconds: 1500);
   static const Duration _short = Duration(milliseconds: 175);
 
@@ -44,60 +112,8 @@ class _DinoState extends State<Dino> {
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: GenGestureDetector.base(
-        onTap: () {
-          if (_imagesCached) {
-            widget.onTap();
-          }
-        },
-        child: FutureBuilder(
-          future: () async {
-            if (_imagesCached) {
-              return;
-            }
-
-            await Future.wait([
-              precacheImage(const AssetImage(_eyePath), context),
-              precacheImage(const AssetImage(_noEyePath), context),
-              Future.delayed(const Duration(milliseconds: 500)),
-            ]);
-
-            _imagesCached = true;
-          }.call(),
-          builder: (BuildContext context, AsyncSnapshot<dynamic> snapshot) {
-            return LayoutBuilder(
-              builder: (context, constraints) {
-                final double width = min(constraints.maxWidth, _defaultWidth);
-                final double sizeFactor = width / _defaultWidth;
-
-                return CustomPaint(
-                  painter: _Painter(
-                    color: context.theme.primary,
-                    showText: _imagesCached,
-                  ),
-                  child: Padding(
-                    padding: EdgeInsets.all(52 * sizeFactor),
-                    child: SizedBox(
-                      width: width,
-                      child: AspectRatio(
-                        aspectRatio: 44 / 47,
-                        child: _imagesCached
-                            ? Image.asset(
-                                _eye ? _eyePath : _noEyePath,
-                              )
-                            : const Center(
-                                child: GenProgressIndicator(),
-                              ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            );
-          },
-        ),
-      ),
+    return Image.asset(
+      _eye ? _eyePath : _noEyePath,
     );
   }
 

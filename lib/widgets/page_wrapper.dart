@@ -75,28 +75,25 @@ class _PageWrapperState extends State<PageWrapper> {
                   menuOpen: _showMenu,
                   onMenuTap: _onMenuTap,
                 ),
-                SliverLayoutBuilder(
-                  builder: (context, SliverConstraints constraints) {
-                    return SliverPadding(
-                      padding: EdgeInsetsGeometry.symmetric(
-                        horizontal: ((constraints.crossAxisExtent - (widget.maxWidth ?? 0)) / 2).clamp(
-                          0.0,
-                          double.infinity,
+                // Not a SliverLayoutBuilder: any setState below one relayouts the whole viewport.
+                SliverPadding(
+                  padding: EdgeInsetsGeometry.symmetric(
+                    horizontal: ((MediaQuery.sizeOf(context).width - (widget.maxWidth ?? 0)) / 2).clamp(
+                      0.0,
+                      double.infinity,
+                    ),
+                  ),
+                  sliver: SliverMainAxisGroup(
+                    slivers: widget.slivers
+                        .withPadding(
+                          context.theme.defaultPageVerticalPadding(context),
+                        )
+                        .withHorizontalPadding(
+                          context.theme.defaultPageHorizontalPadding(
+                            context,
+                          ),
                         ),
-                      ),
-                      sliver: SliverMainAxisGroup(
-                        slivers: widget.slivers
-                            .withPadding(
-                              context.theme.defaultPageVerticalPadding(context),
-                            )
-                            .withHorizontalPadding(
-                              context.theme.defaultPageHorizontalPadding(
-                                context,
-                              ),
-                            ),
-                      ),
-                    );
-                  },
+                  ),
                 ),
               ],
             ),
