@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:lottie/lottie.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:portfolio6/pages/home/home_app_store_animation.dart';
 
 class HomeAppStoreWidget extends StatefulWidget {
   const HomeAppStoreWidget({super.key});
@@ -13,6 +13,9 @@ class HomeAppStoreWidget extends StatefulWidget {
 class _HomeAppStoreWidgetState extends State<HomeAppStoreWidget> with SingleTickerProviderStateMixin {
   /// Playback speed multiplier, where 1 is the original speed.
   static final _speed = 1; //0.5;
+
+  /// Length of one pass of the original animation.
+  static const _duration = Duration(milliseconds: 1630);
 
   /// Delay between the end of one loop and the start of the next.
   static const _pause = Duration(seconds: 2);
@@ -31,6 +34,12 @@ class _HomeAppStoreWidgetState extends State<HomeAppStoreWidget> with SingleTick
   );
 
   @override
+  void initState() {
+    super.initState();
+    unawaited(_animateLoop());
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
@@ -38,32 +47,29 @@ class _HomeAppStoreWidgetState extends State<HomeAppStoreWidget> with SingleTick
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: Row(
-        children: [
-          Lottie.asset(
-            'assets/lottie/app-store.lottie',
-            height: 200,
-            controller: _controller,
-            onLoaded: _animateLoop,
-          ),
-        ],
-      ),
+    return Row(
+      children: [
+        HomeAppStoreAnimation(progress: _controller),
+      ],
     );
   }
 
-  Future<void> _animateLoop(LottieComposition composition) async {
+  Future<void> _animateLoop() async {
     if (!mounted) {
       return;
     }
 
     await Future<void>.delayed(_pause);
+    if (!mounted) {
+      return;
+    }
+
     _controller.value = 0.1;
     await _controller.animateTo(
       _stopPoint,
       curve: _curve,
-      duration: composition.duration * (1 / _speed),
+      duration: _duration * (1 / _speed),
     );
-    unawaited(_animateLoop(composition));
+    unawaited(_animateLoop());
   }
 }
