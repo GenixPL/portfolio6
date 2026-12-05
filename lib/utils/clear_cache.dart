@@ -1,5 +1,6 @@
 import 'dart:js_interop';
 
+import 'package:flutter/services.dart';
 import 'package:web/web.dart' as web;
 
 Future<void> clearCache() async {
@@ -31,7 +32,11 @@ Future<void> clearCache() async {
       'main.dart.wasm',
       'main.dart.js',
     ];
-    for (final file in files) {
+    // Bundled images (logos etc.) are served from assets/ and stay in the HTTP cache too.
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final images = manifest.listAssets().where((asset) => asset.startsWith('assets/images/')).map((asset) => 'assets/$asset');
+
+    for (final file in [...files, ...images]) {
       try {
         await web.window.fetch(file.toJS, web.RequestInit(cache: 'reload')).toDart;
       } catch (_) {
