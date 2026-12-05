@@ -93,7 +93,11 @@ class GenTheme {
           splashFactory: NoSplash.splashFactory,
           foregroundColor: hovered,
           overlayColor: _singleColor(Colors.transparent),
+          iconColor: _singleColor(Colors.black),
         ),
+      ),
+      iconTheme: const IconThemeData(
+        color: Colors.black,
       ),
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(

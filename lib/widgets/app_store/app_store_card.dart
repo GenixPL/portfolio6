@@ -22,8 +22,8 @@ class AppStoreCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            height: 240,
+          AspectRatio(
+            aspectRatio: 1280 / 720,
             child: imagePath != null
                 ? Image.asset(
                     imagePath,
@@ -44,13 +44,10 @@ class AppStoreCard extends StatelessWidget {
                   runSpacing: padding,
                   children: [
                     for (final AppStoreLink link in item.links)
-                      Logo(
-                        onTap: link.onTap,
-                        child: switch (link.type) {
-                          .web => const Icon(Icons.public_sharp),
-                          .android => Image.asset('assets/images/logos/apk_logo.png'),
-                        },
-                      ),
+                      switch (link.type) {
+                        .web => Logo.web(onTap: link.onTap),
+                        .android => Logo.android(onTap: link.onTap),
+                      },
                   ],
                 ),
               ],

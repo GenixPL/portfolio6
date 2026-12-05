@@ -56,37 +56,48 @@ class _HomeAppStoreWidgetState extends State<HomeAppStoreWidget> with SingleTick
         HomeAppStoreAnimation(
           progress: _controller,
         ),
-        Column(
-          crossAxisAlignment: .center,
-          children: [
-            Text(
-              'Android\n'
-                      '      and\n'
-                      '            Web\n'
-                      '                  apps'
-                  .toUpperCase(),
-              style: context.theme.textTheme.headlineSmall!.copyWith(
-                height: 1,
-                fontSize: 16,
+        IntrinsicWidth(
+          child: Column(
+            mainAxisSize: .min,
+            crossAxisAlignment: .stretch,
+            children: [
+              _buildRow(.centerLeft, 'android'),
+              _buildRow(const Alignment(-0.25, 0), 'and   '),
+              _buildRow(const Alignment(0.25, 0), 'web '),
+              _buildRow(.centerRight, 'apps  '),
+              ReadMore(
+                text: 'app store',
+                onTap: () => context.goNamed('app-store'),
+                external: false,
               ),
-              textHeightBehavior: const TextHeightBehavior(
-                applyHeightToFirstAscent: false,
-                applyHeightToLastDescent: false,
-              ),
-            ),
-            Row(
-              mainAxisAlignment: .end,
-              children: [
-                ReadMore(
-                  text: 'app store',
-                  onTap: () => context.goNamed('app-store'),
-                  external: false,
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ],
+    );
+  }
+
+  /// Zero [Align.widthFactor] keeps the text out of the intrinsic width, so
+  /// the width is dictated by [ReadMore] alone.
+  Widget _buildRow(AlignmentGeometry alignment, String text) {
+    return Align(
+      alignment: alignment,
+      widthFactor: 0,
+      child: _buildText(text),
+    );
+  }
+
+  Text _buildText(String text) {
+    return Text(
+      text.toUpperCase(),
+      style: context.theme.textTheme.headlineSmall!.copyWith(
+        height: 1,
+        fontSize: 16,
+      ),
+      textHeightBehavior: const TextHeightBehavior(
+        applyHeightToFirstAscent: false,
+        applyHeightToLastDescent: false,
+      ),
     );
   }
 

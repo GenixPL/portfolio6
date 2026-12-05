@@ -9,6 +9,22 @@ class LogoWithLink extends StatelessWidget {
     required this.logo,
   });
 
+  LogoWithLink.android({
+    super.key,
+    required this.onTap,
+    required this.text,
+  }) : logo = Logo.android(
+         onTap: onTap,
+       );
+
+  LogoWithLink.web({
+    super.key,
+    required this.onTap,
+    required this.text,
+  }) : logo = Logo.web(
+         onTap: onTap,
+       );
+
   final VoidCallback? onTap;
   final String text;
   final Widget logo;
