@@ -10,6 +10,18 @@ class Logo extends StatelessWidget {
     this.size = 40,
   });
 
+  Logo.android({
+    super.key,
+    required this.onTap,
+    this.size = 40,
+  }) : child = Image.asset('assets/images/logos/apk_logo.png');
+
+  const Logo.web({
+    super.key,
+    required this.onTap,
+    this.size = 40,
+  }) : child = const Icon(Icons.public_sharp);
+
   final VoidCallback? onTap;
   final Widget child;
   final double size;
@@ -18,26 +30,33 @@ class Logo extends StatelessWidget {
   Widget build(BuildContext context) {
     return MouseRegionBuilder(
       builder: (BuildContext context, bool hovered) {
-        return Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(1),
-              child: SizedBox.square(
-                dimension: size,
-                child: child,
-              ),
-            ),
-            Positioned.fill(
-              child: AnimatedContainer(
-                decoration: BoxDecoration(
-                  color: hovered ? Colors.black.withAlpha(200) : Colors.transparent,
-                  shape: BoxShape.circle,
+        return SizedBox.square(
+          dimension: size,
+          child: Stack(
+            alignment: .center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(1),
+                child: Container(
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: .circle,
+                  ),
                 ),
-                duration: context.theme.basicAnimationDuration,
-                curve: context.theme.basicAnimationCurve,
               ),
-            ),
-          ],
+              child,
+              Positioned.fill(
+                child: AnimatedContainer(
+                  decoration: BoxDecoration(
+                    color: hovered ? Colors.black.withAlpha(200) : Colors.transparent,
+                    shape: BoxShape.circle,
+                  ),
+                  duration: context.theme.basicAnimationDuration,
+                  curve: context.theme.basicAnimationCurve,
+                ),
+              ),
+            ],
+          ),
         );
       },
       onTap: onTap,

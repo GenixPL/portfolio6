@@ -161,20 +161,18 @@ class _InternalArticlePageState extends State<InternalArticlePage> {
   Widget _buildAssetApkSliver(AssetApk assetApk) {
     final String fileName = assetApk.path.split('/').last;
 
-    return LogoWithLink(
+    return LogoWithLink.android(
       onTap: () => downloadFile(
         assetPath: assetApk.path,
       ),
       text: fileName,
-      logo: Image.asset('assets/images/logos/apk_logo.png'),
     ).sliver;
   }
 
   Widget _buildLinkApkSliver(LinkApk linkApk) {
-    return LogoWithLink(
+    return LogoWithLink.android(
       onTap: () => launchUrlString(linkApk.url),
       text: linkApk.name,
-      logo: Image.asset('assets/images/logos/apk_logo.png'),
     ).sliver;
   }
 
@@ -207,10 +205,9 @@ class _InternalArticlePageState extends State<InternalArticlePage> {
   }
 
   Widget _buildWebLinkSliver(WebLink webLink) {
-    return LogoWithLink(
+    return LogoWithLink.web(
       onTap: () => launchUrlString(webLink.url),
       text: webLink.url,
-      logo: const Icon(Icons.public_sharp),
     ).sliver;
   }
 
