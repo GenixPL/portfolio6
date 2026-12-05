@@ -1,3 +1,4 @@
+export 'app_store/_app_store.dart';
 export 'github/_github.dart';
 export 'hackathons/_hackathons.dart';
 export 'internal_article.dart';
