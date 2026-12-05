@@ -22,8 +22,8 @@ class AppStoreCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            height: 240,
+          AspectRatio(
+            aspectRatio: 1280 / 720,
             child: imagePath != null
                 ? Image.asset(
                     imagePath,

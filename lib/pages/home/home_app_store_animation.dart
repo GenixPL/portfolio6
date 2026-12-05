@@ -57,7 +57,7 @@ class _Painter extends CustomPainter {
   static const Color _orange = Color(0xFFFFAB00);
   static const Color _black = Color(0xFF121212);
   static const Color _grey = Color(0xFF555248);
-  static const Color _cream = Color(0xFFFFF3DB);
+  static const Color _white = Color(0xFFFFFFFF);
 
   static const _Shape _circle = _Shape(
     vertices: [Offset(0, -63.64), Offset(63.64, 0), Offset(0, 63.64), Offset(-63.64, 0), Offset(0, -63.64)],
@@ -279,14 +279,14 @@ class _Painter extends CustomPainter {
     _fill(canvas, _speakerBar, _grey, const Offset(99.13, 14.88), 1.37);
     _fillPre(canvas, _bar, _topBarTrack.at(frame));
     _fillPre(canvas, _bar, _upperBarTrack.at(frame));
-    _fillPre(canvas, _arrow, _arrowTrack.at(frame));
+    _fillPre(canvas, _arrow, _arrowTrack.at(frame), _white);
   }
 
-  void _fillPre(Canvas canvas, _Shape shape, double y) {
+  void _fillPre(Canvas canvas, _Shape shape, double y, [Color color = _white]) {
     _fill(
       canvas,
       shape,
-      _cream,
+      color,
       Offset(
         _prePosition.dx + _preScale * (_preX - _preAnchor),
         _prePosition.dy + _preScale * (y - _preAnchor),
